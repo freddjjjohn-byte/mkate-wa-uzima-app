@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Mkate wa Uzima",
+  "short_name": "Mkate wa Uzima",
+  "description": "Maktaba ya vitabu, mafundisho, masomo ya sauti, Maandiko Matakatifu na ratiba ya ukuaji wa kiroho ya Mkate wa Uzima",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10142b",
+  "theme_color": "#14205f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
