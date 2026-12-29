@@ -1,4 +1,4 @@
-const VERSION = 'mkate-v1.0.41';
+const VERSION = 'mkate-v1.0.42';
 const CORE = [
   './', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './icon-512-maskable.png', './apple-touch-icon.png', './assets/nia-ya-kristo-somo1.mp3'
