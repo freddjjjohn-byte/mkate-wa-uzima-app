@@ -1181,8 +1181,8 @@ addEventListener('hashchange',()=>{if(location.hash!=='#soma'){$('reader').class
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));window.scrollTo(0,0);if(b.dataset.t==='audio')renderAudio();if(b.dataset.t==='bible')renderBible();if(b.dataset.t==='growth')renderGrowth();});
 function openHomeRoute(route){
   const target=route==='aya'?'aya':(route==='vitabu'?'vitabu':(route==='masomo'?'masomo':(route==='audio'?'audio':(route==='bible'?'bible':(route==='growth'?'growth':(route==='favorites'?'favorites':null))))));
-  if(target){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===target));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+target));window.scrollTo(0,0);if(route==='audio')renderAudio();if(route==='bible')renderBible();if(route==='growth')renderGrowth();if(route==='favorites')renderFavorites();return;}
-  const messages={};
+ if(route==='aya')renderAya();if(route==='audio')renderAudio();
+ const messages={};
   const box=$('homeNotice');if(box){box.textContent=messages[route]||'Sehemu hii itaongezwa katika hatua inayofuata.';box.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 document.querySelectorAll('[data-home-route]').forEach(b=>b.addEventListener('click',()=>openHomeRoute(b.dataset.homeRoute)));
