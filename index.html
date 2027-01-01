@@ -694,7 +694,9 @@ try{const r=localStorage.getItem('mkate-v1');if(r)S=Object.assign(S,JSON.parse(r
 if(!Array.isArray(S.series))S.series=[];
 if(!Array.isArray(S.audioItems))S.audioItems=[];
 if(!Array.isArray(S.scriptures))S.scriptures=[];
-if(!S.favorites||typeof S.favorites!=='object')S.favorites={books:[],audio:[]};
+if(!Array.isArray(S.aya))S.aya=[];
+if(!S.ayaRead||typeof S.ayaRead!=='object')S.ayaRead={};
+ if(!S.favorites||typeof S.favorites!=='object')S.favorites={books:[],audio:[]};
 if(!Array.isArray(S.favorites.books))S.favorites.books=[];if(!Array.isArray(S.favorites.audio))S.favorites.audio=[];
 if(!Array.isArray(S.activity))S.activity=[];
 if(!S.orders||typeof S.orders!=='object')S.orders={};
