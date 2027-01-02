@@ -1353,68 +1353,79 @@ $('favSearch')?.addEventListener('input',renderFavorites);
 $('favRefresh')?.addEventListener('click',()=>{$('favSearch').value='';renderFavorites();});
 
 async function renderAya(){
-  const box=$('ayaArchiveContent');
-  if(!box)return;
+const box=$('ayaArchiveContent');
+if(!box)return;
 
-  box.innerHTML='<p>Inapakia kumbukumbu za AYA YA SIKU...</p>';
+box.innerHTML='<p>Inapakia kumbukumbu za AYA YA SIKU...</p>';
 
-  try{
-    const response=await fetch(
-      'https://mkate-wa-uzima-push.mkatewauzima77.workers.dev/daily-archive'
-    );
+try{
+const response=await fetch(
+'https://mkate-wa-uzima-push.mkatewauzima77.workers.dev/daily-archive'
+);
 
-    if(!response.ok)throw new Error('Imeshindwa kupakua kumbukumbu.');
+if(!response.ok)throw new Error('Imeshindwa kupakua kumbukumbu.');
 
-    const data=await response.json();
-    if(!data.ok||!Array.isArray(data.messages))throw new Error('Taarifa hazijatambulika.');
+const data=await response.json();
+if(!data.ok||!Array.isArray(data.messages))throw new Error('Taarifa hazijatambulika.');
 
-    S.aya=data.messages;
+S.aya=data.messages;
+save();
+
+const total=S.aya.length;
+const read=S.aya.filter(x=>S.ayaRead[x.date]).length;
+const unread=total-read;
+
+$('archiveTotal').textContent=total;
+$('archiveRead').textContent=read;
+$('archiveUnread').textContent=unread;
+
+$('ayaTotal').textContent=total;
+$('ayaRead').textContent=read;
+$('ayaUnread').textContent=unread;
+
+if(!total){
+  box.innerHTML='<p>Bado hakuna kumbukumbu za AYA YA SIKU.</p>';
+  return;
+}
+
+box.innerHTML=S.aya.map((x,i)=>{
+  const ref=String(x.reference||'').trim();
+  const parts=ref.match(/^(.+?)\s+(\d+):(\d+)$/);
+  const bibleUrl=parts
+    ?'https://www.bible.com/bible/164/'+encodeURIComponent(
+      parts[1].trim().replace(/\s+/g,'')+'.'+parts[2]+'.'+parts[3]+'.SUV'
+    )
+    :'https://www.bible.com/search/bible?q='+encodeURIComponent(ref);
+
+  return `
+    <article class="fav-card" id="aya-${esc(x.date)}">
+      <h3>📖 <a href="${bibleUrl}" target="_blank" rel="noopener">${esc(ref)}</a></h3>
+      <small>${esc(x.date||'')}</small>
+      <p>${esc(x.reflection||'')}</p>
+      <p><b>Ujumbe wa kutia moyo:</b> ${esc(x.encouragement||'')}</p>
+      <button type="button" data-aya-open="${i}">
+        ${S.ayaRead[x.date]?'Soma tena':'Fungua ujumbe'}
+      </button>
+      ${S.ayaRead[x.date]?'<small> ✓ Umeshasomwa</small>':'<small> • Haujafunguliwa</small>'}
+    </article>
+  `;
+}).join('');
+
+box.querySelectorAll('[data-aya-open]').forEach(button=>{
+  button.onclick=()=>{
+    const item=S.aya[Number(button.dataset.ayaOpen)];
+    if(!item)return;
+
+    S.ayaRead[item.date]=true;
     save();
+    renderAya();
+  };
+});
 
-    const total=S.aya.length;
-    const read=S.aya.filter(x=>S.ayaRead[x.date]).length;
-    const unread=total-read;
-
-    $('archiveTotal').textContent=total;
-    $('archiveRead').textContent=read;
-    $('archiveUnread').textContent=unread;
-
-    $('ayaTotal').textContent=total;
-    $('ayaRead').textContent=read;
-    $('ayaUnread').textContent=unread;
-
-    if(!total){
-      box.innerHTML='<p>Bado hakuna kumbukumbu za AYA YA SIKU.</p>';
-      return;
-    }
-
-    box.innerHTML=S.aya.map((x,i)=>`
-      <article class="fav-card">
-        <h3>📖 ${esc(x.reference||'')}</h3>
-        <small>${esc(x.date||'')}</small>
-        <p>${esc(x.reflection||'')}</p>
-        <p><b>Ujumbe wa kutia moyo:</b> ${esc(x.encouragement||'')}</p>
-        <button type="button" data-aya-open="${i}">
-          ${S.ayaRead[x.date]?'Soma tena':'Fungua ujumbe'}
-        </button>
-        ${S.ayaRead[x.date]?'<small> ✓ Umeshasomwa</small>':'<small> • Haujafunguliwa</small>'}
-      </article>
-    `).join('');
-
-    box.querySelectorAll('[data-aya-open]').forEach(button=>{
-      button.onclick=()=>{
-        const item=S.aya[Number(button.dataset.ayaOpen)];
-        if(!item)return;
-
-        S.ayaRead[item.date]=true;
-        save();
-        renderAya();
-      };
-    });
-
-  }catch(error){
-    box.innerHTML='<p>Imeshindwa kupakia kumbukumbu. Tafadhali jaribu tena.</p>';
-  }
+}catch(error){
+console.error('AYA YA SIKU:',error);
+box.innerHTML='<p>Imeshindwa kupakia kumbukumbu. Tafadhali jaribu tena.</p>';
+}
 }
  
  render();
